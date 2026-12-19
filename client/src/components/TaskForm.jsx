@@ -58,7 +58,11 @@ const TaskForm = ({ task, onSubmit, onClose }) => {
         priority: formData.priority,
         dueDate: formData.dueDate || null
       };
-      await onSubmit(task?._id, submitData);
+      if (task) {
+        await onSubmit(task._id, submitData);
+      } else {
+        await onSubmit(submitData);
+      }
     } catch (err) {
       // Error handled by parent
     } finally {

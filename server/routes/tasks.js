@@ -27,7 +27,7 @@ const createTaskValidation = [
     .isIn(['low', 'medium', 'high'])
     .withMessage('Invalid priority'),
   body('dueDate')
-    .optional()
+    .optional({ values: 'null' })
     .isISO8601()
     .withMessage('Invalid date format')
 ];
@@ -55,7 +55,7 @@ const updateTaskValidation = [
     .isIn(['low', 'medium', 'high'])
     .withMessage('Invalid priority'),
   body('dueDate')
-    .optional()
+    .optional({ values: 'null' })
     .isISO8601()
     .withMessage('Invalid date format')
 ];

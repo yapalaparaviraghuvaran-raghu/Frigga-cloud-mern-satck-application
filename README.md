@@ -1,8 +1,6 @@
 # MERN Task Manager Pro
 
-A **production-ready, feature-rich** Task Manager application built with the **MERN stack** (MongoDB, Express.js, React.js, Node.js). This application goes beyond basic CRUD with advanced features like productivity analytics, bulk operations, dark mode, full-text search, and performance optimizations.
-
-![Task Manager Screenshot](docs/screenshot.png)
+A feature-rich Task Manager application built with the **MERN stack** (MongoDB, Express.js, React.js, Node.js). It extends core CRUD operations with productivity analytics, bulk operations, dark mode, search, and performance optimizations.
 
 ## ✨ Unique Features (What Makes This Different)
 
@@ -24,9 +22,9 @@ A **production-ready, feature-rich** Task Manager application built with the **M
 - **CSS Custom Properties** - Complete theming system with zero flash
 - **Print Stylesheet** - Clean printing support
 
-### 🔍 Full-Text Search
+### 🔍 Search
 - **Debounced Search (300ms)** - Efficient real-time filtering
-- **Searches Title & Description** - MongoDB `$regex` case-insensitive search
+- **Searches Title & Description** - Case-insensitive MongoDB `$regex` search
 - **Combined with Filters** - Search works alongside status/priority filters
 
 ### ⚡ Performance Optimizations
@@ -36,12 +34,12 @@ A **production-ready, feature-rich** Task Manager application built with the **M
 - **Rate Limiting** - 100 requests/15min per IP (in-memory)
 - **Debounced API Calls** - Reduces server load during typing
 
-### 🛡️ Production-Ready Features
+### 🛡️ Validation & Error Handling
 - **Comprehensive Validation** - Client + Server side with express-validator
 - **Global Error Handling** - Consistent error responses
-- **Security Headers** - CORS, input sanitization
+- **CORS Middleware** - Cross-origin API access
 - **Request Logging** - Timestamped API call logging
-- **Graceful Error Boundaries** - User-friendly error toasts
+- **Rate Limiting** - In-memory request limit per IP
 
 ---
 
@@ -214,11 +212,15 @@ taskSchema.index({ status: 1, priority: -1, createdAt: -1 });
    ```
 
 3. **Configure environment variables**
+   On Windows Command Prompt:
    ```bash
-   cd server
-   cp .env.example .env
+   copy server\.env.example server\.env
    ```
-   Edit `.env` with your MongoDB connection string:
+   On macOS, Linux, or Git Bash:
+   ```bash
+   cp server/.env.example server/.env
+   ```
+   Edit `server/.env` with your MongoDB connection string:
    ```env
    PORT=5000
    NODE_ENV=development
@@ -267,6 +269,7 @@ cd client && npm run dev
 npm run build
 npm start
 ```
+`npm run build` creates the client bundle. `npm start` starts the API server; serve the client bundle separately for deployment.
 
 ---
 
@@ -274,36 +277,25 @@ npm start
 
 1. **Open project:** `code .`
 2. **Install recommended extensions:**
+   - [Code0 VS Code Extension](https://marketplace.visualstudio.com/items?itemName=frigga.code0)
    - ESLint
    - Prettier
    - MongoDB for VS Code
    - Error Lens
 3. **Run:** Open terminal (`Ctrl + ``) and run `npm run dev`
-4. **Debug:** Press `F5` with included launch configs
 
 ---
 
 ## Screenshots
 
-### Dashboard View
-![Dashboard](docs/dashboard.png)
-*Advanced dashboard with productivity charts, donut visualization, and completion rate*
+![Task Manager dashboard](docs/screenshot.png)
+*Dashboard overview with task statistics and the seven-day productivity chart.*
 
-### Dark Mode
-![Dark Mode](docs/dark-mode.png)
-*Full dark mode support with system detection and manual toggle*
+## Testing
 
-### Bulk Operations
-![Bulk Ops](docs/bulk-ops.png)
-*Multi-select with bulk actions toolbar*
-
-### Search & Filters
-![Search](docs/search-filters.png)
-*Real-time debounced search combined with status/priority filters*
-
-### Mobile Responsive
-![Mobile](docs/mobile.png)
-*Fully responsive design for all device sizes*
+- `npm run build` — client production build
+- API smoke test — task creation returned HTTP 201; the temporary test task was deleted successfully
+- `GET /api/health` — returned `{"status":"OK"}`
 
 ---
 

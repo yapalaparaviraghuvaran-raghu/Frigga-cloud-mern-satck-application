@@ -4,7 +4,7 @@
   "description": "A full-stack Task Manager application built with MERN stack (MongoDB, Express.js, React.js, Node.js)",
   "private": true,
   "scripts": {
-    "install:all": "cd server && npm install && cd ../client && npm install",
+    "install:all": "npm install && cd server && npm install && cd ../client && npm install",
     "server": "cd server && npm run dev",
     "client": "cd client && npm run dev",
     "dev": "concurrently \"npm run server\" \"npm run client\"",
@@ -23,5 +23,8 @@
     "nodejs"
   ],
   "author": "Yapalaparvi Raghuvaran",
-  "license": "MIT"
+  "license": "MIT",
+  "dependencies": {
+    "mongodb": "^7.10.1"
+  }
 }
