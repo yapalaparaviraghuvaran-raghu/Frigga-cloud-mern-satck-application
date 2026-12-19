@@ -186,6 +186,39 @@ router.put('/:id', updateTaskValidation, validate, async (req, res, next) => {
   }
 });
 
+// DELETE /api/tasks/bulk - Bulk delete tasks
+router.delete('/bulk', bulkValidation, validate, async (req, res, next) => {
+  try {
+    const { ids } = req.body;
+    const result = await Task.deleteMany({ _id: { $in: ids } });
+    res.json({
+      success: true,
+      message: `${result.deletedCount} tasks deleted successfully`,
+      deletedCount: result.deletedCount
+    });
+  } catch (error) {
+    next(error);
+  }
+});
+
+// PATCH /api/tasks/bulk/status - Bulk update task status
+router.patch('/bulk/status', bulkStatusValidation, validate, async (req, res, next) => {
+  try {
+    const { ids, status } = req.body;
+    const result = await Task.updateMany(
+      { _id: { $in: ids } },
+      { status }
+    );
+    res.json({
+      success: true,
+      message: `${result.modifiedCount} tasks updated to ${status}`,
+      modifiedCount: result.modifiedCount
+    });
+  } catch (error) {
+    next(error);
+  }
+});
+
 // PATCH /api/tasks/:id/status - Update task status
 router.patch('/:id/status', idValidation, validate, async (req, res, next) => {
   try {
@@ -216,39 +249,6 @@ router.delete('/:id', idValidation, validate, async (req, res, next) => {
       return res.status(404).json({ success: false, message: 'Task not found' });
     }
     res.json({ success: true, message: 'Task deleted successfully' });
-  } catch (error) {
-    next(error);
-  }
-});
-
-// DELETE /api/tasks/bulk - Bulk delete tasks
-router.delete('/bulk', bulkValidation, validate, async (req, res, next) => {
-  try {
-    const { ids } = req.body;
-    const result = await Task.deleteMany({ _id: { $in: ids } });
-    res.json({
-      success: true,
-      message: `${result.deletedCount} tasks deleted successfully`,
-      deletedCount: result.deletedCount
-    });
-  } catch (error) {
-    next(error);
-  }
-});
-
-// PATCH /api/tasks/bulk/status - Bulk update task status
-router.patch('/bulk/status', bulkStatusValidation, validate, async (req, res, next) => {
-  try {
-    const { ids, status } = req.body;
-    const result = await Task.updateMany(
-      { _id: { $in: ids } },
-      { status }
-    );
-    res.json({
-      success: true,
-      message: `${result.modifiedCount} tasks updated to ${status}`,
-      modifiedCount: result.modifiedCount
-    });
   } catch (error) {
     next(error);
   }

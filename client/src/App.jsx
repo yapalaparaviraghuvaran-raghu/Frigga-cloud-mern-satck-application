@@ -91,6 +91,7 @@ function AppInner() {
       });
       const data = await response.json();
       if (data.success) {
+        setShowForm(false);
         setEditingTask(null);
         loadTasks();
         loadStats();
