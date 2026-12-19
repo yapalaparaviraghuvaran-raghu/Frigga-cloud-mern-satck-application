@@ -1,0 +1,27 @@
+{
+  "name": "mern-task-manager",
+  "version": "1.0.0",
+  "description": "A full-stack Task Manager application built with MERN stack (MongoDB, Express.js, React.js, Node.js)",
+  "private": true,
+  "scripts": {
+    "install:all": "cd server && npm install && cd ../client && npm install",
+    "server": "cd server && npm run dev",
+    "client": "cd client && npm run dev",
+    "dev": "concurrently \"npm run server\" \"npm run client\"",
+    "build": "cd client && npm run build",
+    "start": "cd server && npm start"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  },
+  "keywords": [
+    "mern",
+    "task-manager",
+    "mongodb",
+    "express",
+    "react",
+    "nodejs"
+  ],
+  "author": "Yapalaparvi Raghuvaran",
+  "license": "MIT"
+}
