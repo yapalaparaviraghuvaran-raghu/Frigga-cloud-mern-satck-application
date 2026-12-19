@@ -288,13 +288,17 @@ npm start
 
 ## Screenshots
 
-![Task Manager dashboard](docs/screenshot.png)
-*Dashboard overview with task statistics and the seven-day productivity chart.*
+### Dark theme
+![Task Manager dashboard in dark theme](docs/screenshot.png)
+
+### Light theme
+![Task Manager dashboard in light theme](docs/dashboard-light.png)
 
 ## Testing
 
 - `npm run build` — client production build
 - API smoke test — task creation returned HTTP 201; the temporary test task was deleted successfully
+- Browser check — search hides non-matching tasks and the create form opens and accepts input
 - `GET /api/health` — returned `{"status":"OK"}`
 
 ---

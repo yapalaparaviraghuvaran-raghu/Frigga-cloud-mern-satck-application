@@ -43,11 +43,13 @@ const TaskItem = ({
     onStatusChange(task._id, e.target.value);
   }, [onStatusChange, task._id]);
 
-  const handleEdit = useCallback(() => {
+  const handleEdit = useCallback((event) => {
+    event.stopPropagation();
     onEdit(task);
   }, [onEdit, task]);
 
-  const handleDelete = useCallback(() => {
+  const handleDelete = useCallback((event) => {
+    event.stopPropagation();
     onDelete(task._id);
   }, [onDelete, task._id]);
 

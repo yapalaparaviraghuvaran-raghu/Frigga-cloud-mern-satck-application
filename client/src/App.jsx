@@ -16,7 +16,7 @@ function AppInner() {
   const [error, setError] = useState(null);
   const [filters, setFilters] = useState({ status: '', priority: '' });
   const [searchQuery, setSearchQuery] = useState('');
-  const [debouncedSearch] = useDebounce(searchQuery, 300);
+  const debouncedSearch = useDebounce(searchQuery, 300);
   const [showForm, setShowForm] = useState(false);
   const [editingTask, setEditingTask] = useState(null);
   const [pagination, setPagination] = useState({ page: 1, totalPages: 1, totalItems: 0 });
@@ -292,7 +292,7 @@ function AppInner() {
               <span className="bulk-count">{selectedIds.size} selected</span>
               <div className="bulk-actions">
                 <select
-                  value={bulkAction}
+                  value={bulkAction || ''}
                   onChange={(e) => setBulkAction(e.target.value)}
                   className="bulk-select"
                 >
